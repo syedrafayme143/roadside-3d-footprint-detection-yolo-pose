@@ -1,0 +1,24 @@
+# docker-compose.yml — MMDetection3D 1.4.0
+# Mirrors conda env that was used while developing mmdetection3d for v2xradar: PyTorch 2.4.1 | CUDA 12.4 | cuDNN 9.1 | Ubuntu 22.04
+
+version: "3.8"
+
+services:
+  mmdet3d:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mmdet3d:cu124-pt2.4.1
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - FORCE_CUDA=1
+    shm_size: "16gb"
+    volumes:
+      - ./data:/mmdetection3d/data
+      - ./checkpoints:/mmdetection3d/checkpoints
+      - ./work_dirs:/mmdetection3d/work_dirs
+      - ./configs/custom:/mmdetection3d/configs/custom
+    stdin_open: true
+    tty: true

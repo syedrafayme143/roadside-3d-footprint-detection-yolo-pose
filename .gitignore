@@ -1,0 +1,48 @@
+.vscode/settings.json
+converter/__pycache__
+converter/zod_formatting/__pycache__
+
+# Datasets (too large for git)
+Datasets/
+virtual_dataset/
+
+# Conda/Python environments
+environments/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+env/
+venv/
+
+# Training artifacts / run outputs
+runs/
+
+# Pre-trained model weights
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# Tools directory
+tools/
+
+# VS Code
+.vscode/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Comet ML / experiment tracking
+.comet/
+comet_ml_key.txt
+
+# Ignore analyzer outputs and local logs
+analyzer/ndjson_visualizations/
+analyzer/*.log
